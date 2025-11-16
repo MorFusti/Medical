@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ошибка</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #f4f4f4;
+      font-family: Arial, sans-serif;
+    }
+
+    .login-container {
+      text-align: center;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 2rem;
+      color: #red;
+    }
+
+    p {
+      margin: 0 0 20px;
+      font-size: 1rem;
+      color: #666;
+    }
+
+    .button {
+      background-color: #00796b;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      background-color: #004d40;
+    }
+
+    footer {
+      position: absolute;
+      bottom: 10px;
+      width: 100%;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <section class="welcome-section">
+      <h1>Доступ закрыт!</h1>
+      <p>Для действий, которые хотели совершить, нужна авторизация.</p>
+      
+      {% if logged_in %}
+          <button class="button" onclick="window.location.href='/logout'">Выйти из системы</button>
+      {% else %}
+          <button class="button" onclick="window.location.href='/login'">Авторизация</button>
+      {% endif %}
+    </section>
+  </div>
+  <footer>
+    <p>© 2024. Медециская система.</p>
+  </footer>
+  <script src="/static/script.js"></script>
+</body>
+</html>

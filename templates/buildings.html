@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Здания</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+<main>
+    <h1>Список зданий</h1>
+
+    <div class="buttons-container">
+        <button onclick="window.history.back()" class="button">Назад</button>
+    </div>
+    <table border="1" cellspacing="0" cellpadding="10">
+        <thead>
+            <tr>
+                <th>ID здания</th>
+                <th>Больница</th>
+                <th>Название здания</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for building in buildings %}
+            <tr>
+                <td>{{ building.BuildingID }}</td>
+                <td>{{ building.HospitalName }}</td>
+                <td>{{ building.BuildingName }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</main>
+<footer>
+    <p>© 2024 Медицинская система</p>
+</footer>
+</body>
+</html>

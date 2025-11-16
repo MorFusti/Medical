@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список палат</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+<main>
+    <h1>Список палат</h1>
+    <div class="buttons-container">
+        <button onclick="window.history.back()" class="button">Назад</button>
+    </div>
+    <table border="1" cellspacing="0" cellpadding="10">
+        <thead>
+            <tr>
+                <th>ID палаты</th>
+                <th>Название отделения</th>
+                <th>Количество мест</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ward in wards %}
+                <tr>
+                    <td>{{ ward['WardID'] }}</td>
+                    <td>{{ ward['DepartmentName'] }}</td>
+                    <td>{{ ward['BedCount'] }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</main>
+<footer>
+    <p>&copy; 2024 Медицинская система</p>
+</footer>
+</body>
+</html>

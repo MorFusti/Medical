@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список сотрудников</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+<main>
+    <h1>Список сотрудников</h1>
+    <div class="buttons-container">
+        <button onclick="window.history.back()" class="button">Назад</button>
+    </div>
+    <table border="1" cellspacing="0" cellpadding="10">
+        <thead>
+            <tr>
+                <th>ID сотрудника</th>
+                <th>Имя</th>
+                <th>Роль</th>
+                <th>Больница</th>
+                <th>Поликлиника</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for member in staff %}
+                <tr>
+                    <td>{{ member['StaffID'] }}</td>
+                    <td>{{ member['Name'] }}</td>
+                    <td>{{ member['Role'] }}</td>
+                    <td>{{ member['Hospital'] }}</td>
+                    <td>{{ member['Polyclinic'] }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</main>
+<footer>
+    <p>&copy; 2024 Медицинская система</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Расписание врачей</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+<main>
+    <h1>Расписание врачей</h1>
+
+    <div class="buttons-container">
+        <button onclick="window.history.back()" class="button">Назад</button>
+    </div>
+    <table border="1" cellspacing="0" cellpadding="10">
+        <thead>
+            <tr>
+                <th>ID расписания</th>
+                <th>Врач</th>
+                <th>День недели</th>
+                <th>Начало</th>
+                <th>Конец</th>
+                <th>Больница</th>
+                <th>Поликлиника</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for schedule in schedules %}
+            <tr>
+                <td>{{ schedule.ScheduleID }}</td>
+                <td>{{ schedule.DoctorName }}</td>
+                <td>{{ schedule.DayOfWeek }}</td>
+                <td>{{ schedule.StartTime }}</td>
+                <td>{{ schedule.EndTime }}</td>
+                <td>{{ schedule.HospitalName }}</td>
+                <td>{{ schedule.PolyclinicName }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</main>
+<footer>
+    <p>© 2024 Медицинская система</p>
+</footer>
+</body>
+</html>

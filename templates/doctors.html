@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Врачи</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+<main>
+    <h1>Список врачей</h1>
+    <div class="buttons-container">
+        <button onclick="window.history.back()" class="button">Назад</button>
+    </div>
+    <table border="1" cellspacing="0" cellpadding="10">
+        <thead>
+            <tr>
+                <th>ID врача</th>
+                <th>Имя</th>
+                <th>Специальность</th>
+                <th>Степень</th>
+                <th>Звание</th>
+                <th>Стаж (лет)</th>
+                <th>Больница</th>
+                <th>Поликлиника</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for doctor in doctors %}
+            <tr>
+                <td>{{ doctor.DoctorID }}</td>
+                <td>{{ doctor.Name }}</td>
+                <td>{{ doctor.Specialty }}</td>
+                <td>{{ doctor.Degree }}</td>
+                <td>{{ doctor.Title }}</td>
+                <td>{{ doctor.ExperienceYears }}</td>
+                <td>{{ doctor.Hospital }}</td>
+                <td>{{ doctor.Polyclinic }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</main>
+<footer>
+    <p>&copy; 2024 Медицинская система</p>
+</footer>
+</body>
+</html>

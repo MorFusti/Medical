@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Добавить пациента</title>
+    <link rel="stylesheet" href="/static/css/crud.css">
+    <style>
+        form {
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+<main>
+    <h1>Добавить нового пациента</h1>
+    <form action="{{ url_for('create_patient') }}" method="post">
+        <label for="name">Имя:</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="date_of_birth">Дата рождения:</label>
+        <input type="date" id="date_of_birth" name="date_of_birth">
+
+        <label for="hospital_id">Больница:</label>
+        <select id="hospital_id" name="hospital_id">
+            {% for hospital in hospitals %}
+            <option value="{{ hospital.HospitalID }}">{{ hospital.Name }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="polyclinic_id">Поликлиника:</label>
+        <select id="polyclinic_id" name="polyclinic_id">
+            {% for polyclinic in polyclinics %}
+            <option value="{{ polyclinic.PolyclinicID }}">{{ polyclinic.Name }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" class="button">Добавить</button>
+        
+
+        <button type="button" class="button" onclick="window.history.back();">Вернуться назад</button>
+    </form>
+</main>
+
+<footer>
+    <p>© 2024 Медицинская система</p>
+</footer>
+</body>
+</html>

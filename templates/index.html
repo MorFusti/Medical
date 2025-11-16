@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Медециская система</title>
+    <link rel="stylesheet" href="/static/css/index.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="contextual-block">
+                <h1>Медециская система</h1>
+            </div>
+        </header>
+        
+        <main>
+            <div class="content">
+                <div class="text-content">
+                    <p>Добро пожаловать в нашу систему! Для работы в системы, нужно авторизоваться.</p>
+                </div>
+
+                <div class="menu">
+                    <nav>
+                        <ul>
+                            <li><a href="/patients">Пациенты</a></li>
+                            <li><a href="/hospitals">Больницы</a></li>
+                            <li><a href="/buildings">Здания</a></li>
+                            <li><a href="/departments">Отделения</a></li>
+                            <li><a href="/doctor_schedules">Графики докторов</a></li>
+                            <li><a href="/doctors">Врачи</a></li>
+                            <li><a href="/laboratories">Лаборатории</a></li>
+                            <li><a href="/polyclinics">Поликлиники</a></li>
+                            <li><a href="/staff">Персонал</a></li>
+                            <li><a href="/surgeries">Операции</a></li>
+                            <li><a href="/visits">Посещения</a></li>
+                            <li><a href="/wards">Палаты</a></li>
+                        </ul>
+                    </nav>
+                    
+                    {% if logged_in %}
+                <button class="login-button" onclick="window.location.href='/logout'">Выйти из системы</button>
+            {% else %}
+                <button class="login-button" onclick="window.location.href='/login'">Авторизация</button>
+            {% endif %}
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-messages">
+      {% for category, message in messages %}
+        <p class="{{ category }}">{{ message }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+            
+                </div>
+            </div>
+        </main>
+     
+        
+        <footer>
+            <p>&copy; 2024 Медециская система</p>
+        </footer>
+    </div>
+</body>
+</html>

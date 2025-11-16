@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лаборатории</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+<main>
+    <h1>Список лабораторий</h1>
+    <div class="buttons-container">
+        <button onclick="window.history.back()" class="button">Назад</button>
+    </div>
+    <table border="1" cellspacing="0" cellpadding="10">
+        <thead>
+            <tr>
+                <th>ID лаборатории</th>
+                <th>Название лаборатории</th>
+                <th>Профиль</th>
+                <th>Адрес</th>
+                <th>Больница</th>
+                <th>Поликлиника</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for lab in laboratories %}
+            <tr>
+                <td>{{ lab.LaboratoryID }}</td>
+                <td>{{ lab.LaboratoryName }}</td>
+                <td>{{ lab.Profile }}</td>
+                <td>{{ lab.Address }}</td>
+                <td>{{ lab.HospitalName }}</td>
+                <td>{{ lab.PolyclinicName }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</main>
+<footer>
+    <p>&copy; 2024 Медицинская система</p>
+</footer>
+</body>
+</html>
